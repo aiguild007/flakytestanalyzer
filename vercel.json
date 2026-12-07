@@ -1,12 +1,5 @@
 {
-  "version": 2,
-  "builds": [
-    { "src": "server/index.js", "use": "@vercel/node" },
-    { "src": "ui/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
-  ],
-  "routes": [
-    { "src": "^/api/(.*)$", "dest": "/server/index.js" },
-    { "src": "^/$", "dest": "/ui/dist/index.html" },
-    { "src": "^/(.*)$", "dest": "/ui/dist/$1" }
-  ]
+  "installCommand": "npm install && npm install --prefix ui",
+  "buildCommand": "npm run build --prefix ui",
+  "outputDirectory": "ui/dist"
 }

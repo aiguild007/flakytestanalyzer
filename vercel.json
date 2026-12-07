@@ -5,8 +5,8 @@
     { "src": "ui/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "server/index.js" },
-    { "src": "/$", "dest": "ui/dist/index.html" },
-    { "src": "/(.*)", "dest": "ui/dist/$1" }
+    { "src": "^/api/(.*)$", "dest": "/server/index.js" },
+    { "src": "^/$", "dest": "/ui/dist/index.html" },
+    { "src": "^/(.*)$", "dest": "/ui/dist/$1" }
   ]
 }
